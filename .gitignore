@@ -7,3 +7,4 @@ __pycache__/
 reports/*
 !reports/.gitkeep
 .vm/
+docs/examples/

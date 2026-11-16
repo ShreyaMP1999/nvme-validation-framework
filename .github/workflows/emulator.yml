@@ -1,0 +1,40 @@
+name: QEMU emulator validation (manual)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 qemu-utils cloud-image-utils
+      - run: python scripts/vm.py start && python scripts/vm.py wait && python scripts/vm.py deploy
+      - name: Run normal emulator suites
+        run: >-
+          ssh -i .vm/key -p 2222 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=.vm/known_hosts
+          ubuntu@127.0.0.1
+          'cd framework && sudo env PATH="$PWD/.venv/bin:$PATH" bash scripts/run.sh --emulator -m "not reset and not recovery" --ignore=tests/unit'
+      - name: Run isolated controller reset
+        run: >-
+          ssh -i .vm/key -p 2222 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=.vm/known_hosts
+          ubuntu@127.0.0.1
+          'cd framework && sudo env PATH="$PWD/.venv/bin:$PATH" bash scripts/run.sh --emulator --isolated -m reset --ignore=tests/unit'
+      - name: Simulate emulator interruption
+        run: bash scripts/interruption.sh
+      - name: Collect guest reports
+        if: always()
+        run: python scripts/vm.py collect
+      - name: Stop guest
+        if: always()
+        run: python scripts/vm.py stop
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emulator-evidence
+          path: |
+            reports/
+            .vm/console.log
