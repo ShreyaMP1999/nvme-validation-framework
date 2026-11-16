@@ -1,0 +1,8 @@
+requirement_id,test_case_id,test_file,description,expected_result
+ADM-001,TC-ADM,tests/test_admin_commands.py,Controller and namespace admin validation,Identity and capacity match approved profile; invalid namespace rejected
+IO-001,TC-IO,tests/test_io_commands.py,Deterministic namespace data validation,Readback matches at first middle and last LBA; compare rejects mismatch
+LOG-001,TC-LOG,tests/test_smart_logs.py,Health error and firmware logs,Typed fields and configured thresholds; unsupported logs skipped
+OCP-001,TC-OCP,tests/test_ocp_logs.py,QEMU OCP extended SMART version 5,512 bytes; version and GUID match; read counter advances
+RST-001,TC-RST,tests/test_controller_reset.py,Isolated controller reset,Controller ready within timeout; identify and health accessible
+REC-001,TC-REC,tests/test_recovery.py,Software interruption checkpoint,Flushed checkpoint matches after QEMU process restart
+PCI-001,TC-PCI,tests/test_pcie.py,Virtual PCIe controller inspection,Approved PCI IDs and NVMe class; lspci evidence saved
