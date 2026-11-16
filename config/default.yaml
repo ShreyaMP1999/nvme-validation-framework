@@ -1,0 +1,14 @@
+serial: NVMEVALIDATION01
+model: QEMU NVMe Ctrl
+vendor: '0x1b36'
+device_id: '0x0010'
+namespace: /dev/nvme0n1
+controller: /dev/nvme0
+namespace_bytes: 67108864
+command_timeout: 20
+recovery_timeout: 60
+thresholds:
+  critical_warning: 0
+  available_spare_min: 0
+  percentage_used_max: 100
+  temperature_kelvin_max: 373
