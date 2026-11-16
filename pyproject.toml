@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=75,<83"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "nvme-validation-framework"
+version = "0.1.0"
+description = "Requirements-based validation of disposable QEMU NVMe devices"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6,<7", "pytest>=8,<9", "pytest-html>=4,<5", "pytest-json-report>=1.5,<2"]
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.40,<2", "plotly>=5,<7"]
+dev = ["ruff>=0.11,<1"]
+[tool.setuptools]
+packages = ["src"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["admin: admin commands", "io: destructive disposable namespace I/O", "logs: health logs", "ocp: OCP extended SMART", "reset: isolated controller reset", "recovery: host-managed emulator interruption", "pcie: virtual PCIe inspection", "requirement(id): requirement mapping"]
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
