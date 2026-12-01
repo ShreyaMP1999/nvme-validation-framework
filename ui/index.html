@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142321">
+  <title>NVMe Validation Workbench</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="report.js" defer></script>
+  <script src="dashboard.js" defer></script>
+  <script src="workspace.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Workspace">
+      <a class="brand" href="#overview">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>NVMe</strong><small>Validation workbench</small></span>
+      </a>
+      <p class="nav-label">Workspace</p>
+      <nav class="navigation" aria-label="Dashboard">
+        <a href="#overview" aria-current="page"><span aria-hidden="true">▦</span> Overview</a>
+        <a href="#runs"><span aria-hidden="true">≡</span> Test runs</a>
+        <a href="#requirements"><span aria-hidden="true">▤</span> Requirements</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="https://github.com/ShreyaMP1999/nvme-validation-framework" target="_blank" rel="noopener"><span aria-hidden="true">⌘</span> View repository</a>
+      </div>
+    </aside>
+
+    <div class="workbench">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workbench</span><span aria-hidden="true">/</span><strong id="breadcrumb">Overview</strong></div>
+        <div class="import-actions">
+          <button class="button" id="import-folder" type="button" hidden>Open report folder</button>
+          <button class="button button-primary" id="import-reports" type="button"><span aria-hidden="true">⇧</span> Import JSON</button>
+          <input id="report-files" type="file" accept=".json,application/json" multiple hidden>
+          <input id="report-folder" type="file" webkitdirectory multiple hidden>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <div class="page-heading">
+          <div><h1 id="page-title" tabindex="-1">Validation overview</h1><p id="page-description">Review execution results and requirement coverage for NVMe validation.</p></div>
+          <div class="run-picker" id="run-picker">
+            <label for="active-run">Active report</label>
+            <select id="active-run"></select>
+          </div>
+        </div>
+
+        <div class="notice" id="source-notice"></div>
+        <p class="feedback" id="feedback" role="status" hidden></p>
+        <noscript><p class="feedback">Enable JavaScript to open validation reports.</p></noscript>
+
+        <section id="overview" class="view" aria-labelledby="page-title">
+          <div class="metrics" id="metrics" aria-label="Execution metrics"></div>
+          <div class="overview-grid">
+            <section class="panel" aria-labelledby="outcomes-title">
+              <div class="panel-header"><div><h2 id="outcomes-title">Test outcomes</h2><p>Result distribution for the active report</p></div></div>
+              <div class="outcomes" id="outcomes"></div>
+            </section>
+            <section class="panel" aria-labelledby="suites-title">
+              <div class="panel-header"><div><h2 id="suites-title">Validation suites</h2><p>Results grouped by test module</p></div></div>
+              <div class="suite-list" id="suites"></div>
+            </section>
+          </div>
+          <section class="panel" aria-labelledby="recent-title">
+            <div class="panel-header"><div><h2 id="recent-title">Recent runs</h2><p>Demo and imported execution reports</p></div><a class="button" href="#runs">View all runs</a></div>
+            <div class="table-wrap" id="recent-runs"></div>
+          </section>
+        </section>
+
+        <section id="runs" class="view" aria-labelledby="page-title" hidden>
+          <section class="panel" aria-labelledby="history-title">
+            <div class="panel-header"><div><h2 id="history-title">Run history</h2><p>Select a report to inspect its results.</p></div></div>
+            <div class="table-wrap" id="run-history"></div>
+          </section>
+          <section class="panel" aria-labelledby="tests-title">
+            <div class="panel-header">
+              <div><h2 id="tests-title">Test results</h2><p id="test-count" role="status"></p></div>
+              <a class="button" id="download" download>Download JSON</a>
+            </div>
+            <div class="filters">
+              <label>Search tests <input id="test-search" type="search" placeholder="Test name or module"></label>
+              <label>Outcome <select id="test-outcome"><option value="">All outcomes</option></select></label>
+            </div>
+            <div class="table-wrap" id="test-results"></div>
+          </section>
+          <section class="panel" id="artifacts-panel" aria-labelledby="artifacts-title" hidden>
+            <div class="panel-header"><div><h2 id="artifacts-title">Run artifacts</h2><p>Controller, health, recovery, and command evidence from the report folder</p></div></div>
+            <div id="artifacts" class="artifacts"></div>
+          </section>
+        </section>
+
+        <section id="requirements" class="view" aria-labelledby="page-title" hidden>
+          <section class="panel" aria-labelledby="coverage-title">
+            <div class="panel-header"><div><h2 id="coverage-title">Requirement execution coverage</h2><p>Skipped cases contribute zero executed coverage.</p></div></div>
+            <div class="table-wrap" id="requirement-results"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="panel-header"><div><h2 id="detail-title"></h2><p id="detail-subtitle"></p></div><form method="dialog"><button class="button">Close</button></form></div>
+    <pre id="detail-body"></pre>
+  </dialog>
+</body>
+</html>
