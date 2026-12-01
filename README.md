@@ -147,6 +147,26 @@ failure evidence and report downloads. An empty report directory shows an empty 
 Guest reports are collected into `reports/guest/`; the dashboard finds nested runs.
 No execution values are fabricated. Unit fixture bytes are labeled in test sources.
 
+### Browser workbench
+
+Open [`ui/index.html`](ui/index.html) in a modern browser. The dashboard also runs from
+any static file server, with no frontend installation or build step.
+
+- **Import JSON** opens one or more `results.json` or `summary.json` files.
+- **Open report folder** imports saved runs and their available controller, SMART,
+  PCIe, reset, and command evidence. When both JSON reports are present, the dashboard
+  uses the summary, which contains the run’s requirement matrix.
+- **Test runs** lets you filter outcomes, inspect details, and download the active JSON.
+- **Requirements** shows collected, executed, and passing cases for each requirement.
+
+The initial reports are labeled demo data. Imported reports are read in the browser
+and cleared on reload. Pass rate includes skips in the denominator. To run the
+dashboard's report-model checks with Node.js 18 or later:
+
+```sh
+node --test ui/report.test.cjs
+```
+
 ## CI and troubleshooting
 
 GitHub Actions checks Python 3.11–3.13, lint/format, unit/mocked infrastructure tests,

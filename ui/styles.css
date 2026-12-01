@@ -123,7 +123,7 @@ dialog pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .875rem;
   .outcomes { min-height: 190px; }
   .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 640px) {
+@media (max-width: 740px) {
   .shell { display: block; }
   .sidebar { position: static; height: auto; gap: 8px; padding: 12px; }
   .brand { margin: 0; }
